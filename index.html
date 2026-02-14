@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey, can we chat?</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom right, #ffe6f0, #fff0f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+h1 {
+    color: #d63384;
+    font-size: 3rem;
+    text-align: center;
+}
+
+/* Glow animation for YES */
+@keyframes glow {
+    0% { box-shadow: 0 0 10px #ff4d88; }
+    50% { box-shadow: 0 0 25px #ff4d88; }
+    100% { box-shadow: 0 0 10px #ff4d88; }
+}
+
+.buttons {
+    position: relative;
+    width: 320px;
+    height: 200px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #ff4d88;
+    color: white;
+    position: absolute;
+    left: 30px;
+    top: 80px;
+    animation: glow 1.5s infinite;
+}
+
+#noBtn {
+    background: #999;
+    color: white;
+    position: absolute;
+    right: 30px;
+    top: 80px;
+}
+
+#message, #nextBtn {
+    display: none;
+    margin-top: 20px;
+}
+
+#nextBtn {
+    background: #ff4d88;
+    color: white;
+}
+
+/* Falling hearts */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: fall linear;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌸 Hey, can we chat? 🌸</h1>
+
+<div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙈</button>
+</div>
+
+<h2 id="message">Alright, now we'll go to the next step ❤️</h2>
+<button id="nextBtn">Let's go</button>
+
+<!-- escape sound -->
+<audio id="escapeSound">
+    <source src="https://www.soundjay.com/buttons/sounds/button-10.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+const nextBtn = document.getElementById("nextBtn");
+const sound = document.getElementById("escapeSound");
+
+let speed = 1;
+let tries = 0;
+
+/* Funny messages */
+const funny = [
+    "Nice try 😜",
+    "Not happening 😂",
+    "You really thought? 😏",
+    "Catch me if you can 😎",
+    "Nope nope nope 🙈",
+    "Just press YES already ❤️"
+];
+
+/* Faster + safe movement */
+function moveButton() {
+
+    sound.currentTime = 0;
+    sound.play();
+
+    const container = document.querySelector(".buttons");
+    const maxX = container.clientWidth - noBtn.clientWidth;
+    const maxY = container.clientHeight - noBtn.clientHeight;
+
+    let randomX, randomY;
+
+    do {
+        randomX = Math.random() * maxX * speed;
+        randomY = Math.random() * maxY * speed;
+
+        const yesRect = yesBtn.getBoundingClientRect();
+        const containerRect = container.getBoundingClientRect();
+
+        const yesX = yesRect.left - containerRect.left;
+        const yesY = yesRect.top - containerRect.top;
+
+        const distance = Math.sqrt(
+            Math.pow(randomX - yesX, 2) + 
+            Math.pow(randomY - yesY, 2)
+        );
+
+        if (distance > 120) break;
+
+    } while (true);
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    tries++;
+    speed += 0.05;
+
+    if (tries % 2 === 0) {
+        alert(funny[Math.floor(Math.random() * funny.length)]);
+    }
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveButton();
+});
+
+/* YES button */
+yesBtn.onclick = () => {
+    message.style.display = "block";
+    nextBtn.style.display = "inline-block";
+    startHearts();
+};
+
+/* Heart rain */
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }, 150);
+}
+
+/* Go to next page */
+nextBtn.onclick = () => {
+    window.location.href = "valentine.html";
+};
+</script>
+
+</body>
+</html>

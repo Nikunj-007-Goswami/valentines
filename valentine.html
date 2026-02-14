@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(to bottom right, #ffdde1, #ee9ca7);
+}
+
+/* Background with her name */
+.background {
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    z-index: -1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-gap: 25px;
+    animation: moveBg 20s linear infinite;
+}
+
+@keyframes moveBg {
+    from { transform: translate(-5%, -5%); }
+    to { transform: translate(5%, 5%); }
+}
+
+.name {
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.2);
+    transform: rotate(-20deg);
+    user-select: none;
+}
+
+h1 {
+    font-size: 3rem;
+    color: white;
+}
+
+button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 40px;
+    background: white;
+    color: #ff4d88;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: floatUp linear;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" autoplay loop>
+    <source src="until-i-found-you.mp3" type="audio/mpeg">
+</audio>
+
+<div class="background" id="bg"></div>
+
+<div>
+    <h1>Will you be my Valentine? 💖</h1>
+    <button id="yesBtn">Yes 💕</button>
+
+    <!-- NEW BUTTON -->
+    <button id="memoriesBtn" style="display:none;">
+        Wanna have a look at our memories? ❤️
+    </button>
+</div>
+
+<script>
+const bg = document.getElementById("bg");
+
+/* Generate name background */
+for (let i = 0; i < 70; i++) {
+    const name = document.createElement("div");
+    name.classList.add("name");
+    name.innerText = "Sanghmitra";
+    bg.appendChild(name);
+}
+
+/* Floating hearts */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 250);
+
+/* Fireworks and show memories button */
+document.getElementById("yesBtn").onclick = () => {
+
+    for (let i = 0; i < 40; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = "2s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 2000);
+    }
+
+    setTimeout(() => {
+        alert("You just made me the happiest person ❤️");
+        document.getElementById("memoriesBtn").style.display = "inline-block";
+    }, 500);
+};
+
+/* Go to page 3 */
+document.getElementById("memoriesBtn").onclick = () => {
+    window.location.href = "memories.html";
+};
+
+/* Resume music */
+const music = document.getElementById("music");
+
+window.onload = () => {
+    const savedTime = localStorage.getItem("songTime");
+    if (savedTime) {
+        music.currentTime = savedTime;
+    }
+
+    document.body.addEventListener("click", () => {
+        music.play();
+    }, { once: true });
+};
+</script>
+
+</body>
+</html>
